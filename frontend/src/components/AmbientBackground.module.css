@@ -1,0 +1,20 @@
+.ambient {
+  position: fixed; inset: 0;
+  z-index: -1; overflow: hidden;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.35;
+  animation: orbFloat 20s ease-in-out infinite alternate;
+}
+.orb1 { width: 500px; height: 500px; background: var(--primary); top: -150px; left: -150px; }
+.orb2 { width: 600px; height: 600px; background: var(--secondary); bottom: -200px; right: -200px; animation-delay: -7s; }
+.orb3 { width: 300px; height: 300px; background: var(--accent); top: 50%; left: 50%; animation-delay: -14s; opacity: 0.15; }
+
+@keyframes orbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(80px, 60px) scale(1.15); }
+}

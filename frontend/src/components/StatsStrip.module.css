@@ -1,0 +1,21 @@
+.strip {
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  padding: 2rem 0;
+}
+.container {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 0 2rem; flex-wrap: wrap; gap: 1.5rem;
+}
+.statItem { text-align: center; }
+.statValue { display: block; font-size: 1.8rem; font-weight: 800; color: var(--text-main); }
+.statLabel { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.divider   { width: 1px; height: 40px; background: var(--glass-border); }
+
+@media (max-width: 900px) {
+  .divider { display: none; }
+  .container { gap: 2rem; }
+}

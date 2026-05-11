@@ -1,0 +1,107 @@
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  max-width: 1200px; margin: 0 auto;
+  padding: 8rem 2rem 4rem; gap: 5rem;
+}
+.heroContent { flex: 1; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem; color: var(--text-muted);
+  margin-bottom: 1.75rem;
+  backdrop-filter: blur(4px);
+}
+.heroTitle {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.05; font-weight: 800;
+  margin-bottom: 1.5rem; letter-spacing: -1.5px;
+}
+.heroSubtitle {
+  font-size: 1.15rem; color: var(--text-muted);
+  margin-bottom: 2.5rem; max-width: 480px; line-height: 1.7;
+}
+.heroActions { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.btn {
+  padding: 0.9rem 2rem; border-radius: var(--radius-pill);
+  font-size: 1rem; font-weight: 600; font-family: 'Outfit', sans-serif;
+  cursor: pointer; transition: var(--transition);
+  border: none;
+}
+.btnPrimary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+.btnPrimary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(139, 92, 246, 0.6); }
+.btnSecondary {
+  background: transparent; color: var(--text-main);
+  border: 1px solid var(--glass-border);
+}
+.btnSecondary:hover { background: var(--glass-hover); transform: translateY(-3px); }
+
+.heroVisual { flex: 1; display: flex; justify-content: center; perspective: 1200px; }
+.cryptoCard {
+  width: 320px; height: 480px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01));
+  padding: 2px; position: relative;
+  transform: rotateY(-15deg) rotateX(10deg);
+  transform-style: preserve-3d;
+  animation: floatCard 6s ease-in-out infinite;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 1px var(--glass-border);
+  transition: transform 0.1s ease;
+}
+.cryptoCard::before {
+  content: '';
+  position: absolute; inset: -2px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  opacity: 0.5; filter: blur(25px); z-index: -1;
+}
+.cardGlass {
+  background: rgba(8, 8, 18, 0.85);
+  backdrop-filter: blur(20px);
+  height: 100%; border-radius: 22px; padding: 2rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.cardTop { display: flex; align-items: center; gap: 0.5rem; }
+.ethIcon  { font-size: 1.5rem; color: #8A92B2; }
+.network  { font-size: 0.95rem; color: var(--text-muted); flex: 1; }
+.liveDot  {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 6px var(--success);
+  animation: pulse 2s ease-in-out infinite;
+}
+.cardBalance h3 { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; margin-bottom: 0.4rem; }
+.cardBalance h2 { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; }
+.balanceUsd     { font-size: 0.9rem; color: var(--success); margin-top: 0.25rem; }
+.walletAddr {
+  font-family: 'Courier New', monospace; font-size: 0.85rem;
+  color: var(--text-muted); background: rgba(255,255,255,0.05);
+  padding: 0.5rem 1rem; border-radius: var(--radius-sm);
+  display: inline-block; margin-bottom: 1rem;
+}
+.cardActionsMini { display: flex; gap: 0.75rem; }
+.cardActionsMini span {
+  flex: 1; text-align: center; padding: 0.4rem;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm); font-size: 0.75rem;
+  color: var(--text-muted); cursor: pointer;
+  transition: var(--transition);
+}
+.cardActionsMini span:hover { background: var(--glass-hover); color: var(--text-main); }
+
+@keyframes floatCard {
+  0%,100% { transform: translateY(0) rotateY(-15deg) rotateX(10deg); }
+  50%      { transform: translateY(-20px) rotateY(-5deg) rotateX(5deg); }
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+@media (max-width: 900px) {
+  .hero { flex-direction: column; padding-top: 7rem; text-align: center; gap: 3rem; }
+  .heroSubtitle { margin: 0 auto 2.5rem; }
+  .heroActions  { justify-content: center; }
+}
+@media (max-width: 480px) { .heroVisual { display: none; } }

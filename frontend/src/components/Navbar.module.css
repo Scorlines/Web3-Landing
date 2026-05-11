@@ -1,0 +1,79 @@
+.navbar {
+  position: fixed; top: 0; width: 100%;
+  padding: 1.25rem 0;
+  z-index: 1000;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: var(--transition);
+}
+.scrolled {
+  background: rgba(5, 5, 8, 0.85);
+  border-bottom-color: var(--glass-border);
+  padding: 0.9rem 0;
+}
+.container {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; gap: 2rem;
+}
+.logo {
+  font-size: 1.8rem; font-weight: 800;
+  color: var(--text-main); text-decoration: none;
+  letter-spacing: -0.5px; flex-shrink: 0;
+}
+.logo span { color: var(--primary); }
+.navLinks {
+  display: flex; list-style: none; gap: 2.5rem;
+  flex: 1; justify-content: center;
+}
+.navLinks a {
+  color: var(--text-muted); text-decoration: none;
+  font-weight: 400; font-size: 0.95rem;
+  transition: color var(--transition);
+}
+.navLinks a:hover { color: var(--text-main); }
+.navAuth { flex-shrink: 0; }
+.btnConnect {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none; color: #fff;
+  padding: 0.6rem 1.4rem; border-radius: var(--radius-pill);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+}
+.btnConnect:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6); }
+.navUser {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 1rem 0.4rem 0.4rem;
+  animation: fadeIn 0.4s ease;
+}
+.userAvatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+.userInfo { display: flex; flex-direction: column; line-height: 1.2; }
+.userName  { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
+.userBadge {
+  font-size: 0.65rem; font-weight: 700;
+  color: var(--primary-light);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.btnLogout {
+  background: transparent; border: none;
+  color: var(--text-muted); cursor: pointer;
+  font-size: 0.8rem; padding: 0.2rem 0.3rem;
+  border-radius: 4px; transition: var(--transition);
+}
+.btnLogout:hover { color: var(--accent); background: rgba(236,72,153,0.1); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 768px) { .navLinks { display: none; } }
